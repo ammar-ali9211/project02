@@ -1,0 +1,79 @@
+import { Link, useNavigate } from "react-router-dom";
+import { clearSession, getSessionUser, roleHomePath } from "../Services/AuthApi.js";
+
+function Navbar() {
+  const navigate = useNavigate();
+  const user = getSessionUser();
+
+  const handleSignOut = () => {
+    clearSession();
+    navigate("/");
+  };
+
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div className="container">
+        <Link className="navbar-brand" to="/">
+          University Technology Festival
+        </Link>
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+        <div className="collapse navbar-collapse" id="mainNavbar">
+          <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li className="nav-item">
+              <Link className="nav-link" to="/">
+                Home
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/events">
+                Events
+              </Link>
+            </li>
+            {user ? (
+              <>
+                <li className="nav-item">
+                  <Link className="nav-link" to={roleHomePath(user.role)}>
+                    Dashboard
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <span className="nav-link disabled">{user.name}</span>
+                </li>
+                <li className="nav-item">
+                  <button className="btn btn-outline-light btn-sm" onClick={handleSignOut}>
+                    Sign Out
+                  </button>
+                </li>
+              </>
+            ) : (
+              <>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/register">
+                    Register
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/sign-in">
+                    Sign In
+                  </Link>
+                </li>
+              </>
+            )}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export default Navbar;
