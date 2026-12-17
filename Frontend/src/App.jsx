@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Navbar from "./Components/Navbar.jsx";
 import ProtectedRoute from "./RoutesProtection/ProtectedRoute.jsx";
 import SignIn from "./Pages/SignIn.jsx";
@@ -6,26 +6,9 @@ import Register from "./Pages/Register.jsx";
 import DashboardPlaceholder from "./Pages/DashboardPlaceholder.jsx";
 import AdminDashboard from "./Pages/AdminDashboard.jsx";
 import ManageEvents from "./Pages/ManageEvents.jsx";
-
-function Home() {
-  return (
-    <div className="container py-5 text-center">
-      <h1>University Technology Festival</h1>
-      <p className="text-muted">P37</p>
-      <div className="d-flex gap-2 justify-content-center">
-        <Link className="btn btn-primary" to="/events">
-          Browse Events
-        </Link>
-        <Link className="btn btn-outline-primary" to="/register">
-          Register
-        </Link>
-        <Link className="btn btn-outline-secondary" to="/sign-in">
-          Sign In
-        </Link>
-      </div>
-    </div>
-  );
-}
+import Home from "./Pages/Home.jsx";
+import Events from "./Pages/Events.jsx";
+import EventDetails from "./Pages/EventDetails.jsx";
 
 function App() {
   return (
@@ -33,7 +16,8 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/events" element={<DashboardPlaceholder title="Events" />} />
+        <Route path="/events" element={<Events />} />
+        <Route path="/events/:code" element={<EventDetails />} />
         <Route path="/sign-in" element={<SignIn />} />
         <Route path="/register" element={<Register />} />
         <Route

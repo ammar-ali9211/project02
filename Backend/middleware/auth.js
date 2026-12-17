@@ -15,6 +15,19 @@ export const verifyToken = (req, res, next) => {
   }
 };
 
+export const optionalVerifyToken = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  if (authHeader) {
+    try {
+      const token = authHeader.split(" ")[1];
+      req.user = jwt.verify(token, process.env.JWT_SECRET || "project02-dev-secret");
+    } catch (error) {
+      req.user = null;
+    }
+  }
+  next();
+};
+
 export const authorizeRole = (...roles) => {
   return (req, res, next) => {
     if (!roles.includes(req.user.role)) {

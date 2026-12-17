@@ -7,6 +7,30 @@ const getOrganizerConfig = () => {
   return { headers: { Authorization: `Bearer ${token}` } };
 };
 
+export const getHomeAxiosFunction = async () => {
+  const response = await axios.get(`${API_URL}/events/home`);
+  console.log("Home Response:", response.data);
+  return response.data;
+};
+
+export const getPublicEventsAxiosFunction = async (params) => {
+  const response = await axios.get(`${API_URL}/events`, { params });
+  console.log("Public Events Response:", response.data);
+  return response.data;
+};
+
+export const getEventDetailsAxiosFunction = async (code) => {
+  const token =
+    sessionStorage.getItem("organizerToken") ||
+    sessionStorage.getItem("adminToken") ||
+    sessionStorage.getItem("participantToken") ||
+    sessionStorage.getItem("judgeToken");
+  const config = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+  const response = await axios.get(`${API_URL}/events/${code}`, config);
+  console.log("Event Details Response:", response.data);
+  return response.data;
+};
+
 export const createEventAxiosFunction = async (data) => {
   console.log("Create Event Data:", data);
   const response = await axios.post(`${API_URL}/events`, data, getOrganizerConfig());
