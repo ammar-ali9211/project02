@@ -25,20 +25,25 @@ const createAdmin = async () => {
   const email = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD || "";
   if (!email || !password) {
-    return;
-  }
-  const existing = await User.findOne({ email });
-  if (existing) {
+    console.log("ADMIN_EMAIL or ADMIN_PASSWORD is not set, admin account is not ready");
     return;
   }
   const hashedPassword = await bcrypt.hash(password, 10);
-  await User.create({
-    name: "Administrator",
-    email,
-    password: hashedPassword,
-    role: "admin",
-  });
-  console.log("Admin account created");
+  const existing = await User.findOne({ email });
+  if (existing) {
+    existing.name = "Administrator";
+    existing.password = hashedPassword;
+    existing.role = "admin";
+    await existing.save();
+  } else {
+    await User.create({
+      name: "Administrator",
+      email,
+      password: hashedPassword,
+      role: "admin",
+    });
+  }
+  console.log(`Admin account ready: ${email}`);
 };
 
 const connectDatabase = async () => {
