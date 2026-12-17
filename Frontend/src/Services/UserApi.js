@@ -13,3 +13,18 @@ export const createUserAxiosFunction = async (data) => {
   console.log("Create User Response:", response.data);
   return response.data;
 };
+
+export const getUsersAxiosFunction = async (params) => {
+  const response = await axios.get(`${API_URL}/users`, {
+    ...getAdminConfig(),
+    params,
+  });
+  console.log("Users Response:", response.data);
+  return response.data;
+};
+
+export const getAdminSummaryAxiosFunction = async () => {
+  const response = await axios.get(`${API_URL}/users/summary`, getAdminConfig());
+  console.log("Admin Summary Response:", response.data);
+  return response.data;
+};

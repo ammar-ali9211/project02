@@ -3,12 +3,16 @@ import Navbar from "./Components/Navbar.jsx";
 import ProtectedRoute from "./RoutesProtection/ProtectedRoute.jsx";
 import SignIn from "./Pages/SignIn.jsx";
 import Register from "./Pages/Register.jsx";
-import DashboardPlaceholder from "./Pages/DashboardPlaceholder.jsx";
 import AdminDashboard from "./Pages/AdminDashboard.jsx";
 import ManageEvents from "./Pages/ManageEvents.jsx";
 import Home from "./Pages/Home.jsx";
 import Events from "./Pages/Events.jsx";
 import EventDetails from "./Pages/EventDetails.jsx";
+import ParticipantDashboard from "./Pages/ParticipantDashboard.jsx";
+import MyProfile from "./Pages/MyProfile.jsx";
+import OrganizerDashboard from "./Pages/OrganizerDashboard.jsx";
+import JudgeProfile from "./Pages/JudgeProfile.jsx";
+import Users from "./Pages/Users.jsx";
 
 function App() {
   return (
@@ -24,7 +28,7 @@ function App() {
           path="/participant-dashboard"
           element={
             <ProtectedRoute tokenKey="participantToken" redirectTo="/sign-in">
-              <DashboardPlaceholder title="Participant Dashboard" />
+              <ParticipantDashboard />
             </ProtectedRoute>
           }
         />
@@ -32,7 +36,7 @@ function App() {
           path="/my-profile"
           element={
             <ProtectedRoute tokenKey="participantToken" redirectTo="/sign-in">
-              <DashboardPlaceholder title="My Profile" />
+              <MyProfile />
             </ProtectedRoute>
           }
         />
@@ -40,7 +44,7 @@ function App() {
           path="/organizer-dashboard"
           element={
             <ProtectedRoute tokenKey="organizerToken" redirectTo="/sign-in">
-              <DashboardPlaceholder title="Organizer Dashboard" />
+              <OrganizerDashboard />
             </ProtectedRoute>
           }
         />
@@ -56,7 +60,15 @@ function App() {
           path="/judge-profile"
           element={
             <ProtectedRoute tokenKey="judgeToken" redirectTo="/sign-in">
-              <DashboardPlaceholder title="My Profile" />
+              <JudgeProfile />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/users"
+          element={
+            <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
+              <Users />
             </ProtectedRoute>
           }
         />

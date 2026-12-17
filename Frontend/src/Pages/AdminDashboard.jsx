@@ -8,7 +8,11 @@ import {
   updateFestivalAxiosFunction,
 } from "../Services/FestivalApi.js";
 import { getSessionUser } from "../Services/AuthApi.js";
-import { createUserAxiosFunction } from "../Services/UserApi.js";
+import {
+  createUserAxiosFunction,
+  getAdminSummaryAxiosFunction,
+} from "../Services/UserApi.js";
+import { Link } from "react-router-dom";
 
 function AdminDashboard() {
   const user = getSessionUser();
@@ -16,6 +20,7 @@ function AdminDashboard() {
   const [form, setForm] = useState({ title: "", firstDate: "", clock: "" });
   const [advanceClock, setAdvanceClock] = useState("");
   const [userForm, setUserForm] = useState({ name: "", email: "", password: "", role: "organizer" });
+  const [summary, setSummary] = useState(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -31,6 +36,9 @@ function AdminDashboard() {
 
   useEffect(() => {
     loadFestival().catch(() => setError("Could not load festival"));
+    getAdminSummaryAxiosFunction()
+      .then(setSummary)
+      .catch(() => setSummary(null));
   }, []);
 
   const handleChange = (e) => {
@@ -102,6 +110,45 @@ function AdminDashboard() {
             </>
           )}
         </div>
+      )}
+
+      {summary && (
+        <>
+          <div className="row g-3 mb-3">
+            {[
+              ["Participants", summary.accountCounts.participant],
+              ["Organizers", summary.accountCounts.organizer],
+              ["Admins", summary.accountCounts.admin],
+              ["Judges", summary.accountCounts.judge],
+            ].map(([label, count]) => (
+              <div className="col-6 col-md-3" key={label}>
+                <div className="card text-center">
+                  <div className="card-body">
+                    <div className="h3">{count}</div>
+                    <div>{label}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="row g-3 mb-4">
+            {["Draft", "Upcoming", "Open", "Closed"].map((state) => (
+              <div className="col-6 col-md-3" key={state}>
+                <div className="card text-center">
+                  <div className="card-body">
+                    <div className="h3">{summary.eventCounts[state]}</div>
+                    <div>{state} Events</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p>
+            <Link className="btn btn-outline-primary" to="/users">
+              Users
+            </Link>
+          </p>
+        </>
       )}
 
       {message && <div className="alert alert-success">{message}</div>}
