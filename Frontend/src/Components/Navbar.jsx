@@ -46,6 +46,13 @@ function Navbar() {
                     Dashboard
                   </Link>
                 </li>
+                {user.role === "organizer" && (
+                  <li className="nav-item">
+                    <Link className="nav-link" to="/manage-events">
+                      Manage Events
+                    </Link>
+                  </li>
+                )}
                 <li className="nav-item">
                   <span className="nav-link disabled">{user.name}</span>
                 </li>

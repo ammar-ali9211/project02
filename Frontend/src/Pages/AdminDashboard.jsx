@@ -8,12 +8,14 @@ import {
   updateFestivalAxiosFunction,
 } from "../Services/FestivalApi.js";
 import { getSessionUser } from "../Services/AuthApi.js";
+import { createUserAxiosFunction } from "../Services/UserApi.js";
 
 function AdminDashboard() {
   const user = getSessionUser();
   const [festival, setFestival] = useState(null);
   const [form, setForm] = useState({ title: "", firstDate: "", clock: "" });
   const [advanceClock, setAdvanceClock] = useState("");
+  const [userForm, setUserForm] = useState({ name: "", email: "", password: "", role: "organizer" });
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -58,6 +60,19 @@ function AdminDashboard() {
       setForm({ ...form, clock: toDateTimeLocalValue(data.festival.clock) });
       setAdvanceClock("");
       setMessage(data.message);
+    } catch (err) {
+      setError(err.response?.data?.message || "Something went wrong");
+    }
+  };
+
+  const handleCreateUser = async (e) => {
+    e.preventDefault();
+    setMessage("");
+    setError("");
+    try {
+      const data = await createUserAxiosFunction(userForm);
+      setMessage(`${data.message}: ${data.user.email} (${data.user.role})`);
+      setUserForm({ name: "", email: "", password: "", role: "organizer" });
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong");
     }
@@ -133,6 +148,36 @@ function AdminDashboard() {
                   />
                 </div>
                 <button type="submit" className="btn btn-warning">Advance Clock</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-12 col-lg-6">
+          <div className="card">
+            <div className="card-body">
+              <h2 className="h5">Create User</h2>
+              <form onSubmit={handleCreateUser}>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="userName">Name</label>
+                  <input id="userName" className="form-control" value={userForm.name} onChange={(e) => setUserForm({ ...userForm, name: e.target.value })} required />
+                </div>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="userEmail">Email</label>
+                  <input id="userEmail" type="email" className="form-control" value={userForm.email} onChange={(e) => setUserForm({ ...userForm, email: e.target.value })} required />
+                </div>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="userPassword">Password</label>
+                  <input id="userPassword" type="password" className="form-control" value={userForm.password} onChange={(e) => setUserForm({ ...userForm, password: e.target.value })} required />
+                </div>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="userRole">Role</label>
+                  <select id="userRole" className="form-select" value={userForm.role} onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}>
+                    <option value="organizer">Organizer</option>
+                    <option value="judge">Judge</option>
+                  </select>
+                </div>
+                <button type="submit" className="btn btn-primary">Create User</button>
               </form>
             </div>
           </div>

@@ -5,6 +5,7 @@ import SignIn from "./Pages/SignIn.jsx";
 import Register from "./Pages/Register.jsx";
 import DashboardPlaceholder from "./Pages/DashboardPlaceholder.jsx";
 import AdminDashboard from "./Pages/AdminDashboard.jsx";
+import ManageEvents from "./Pages/ManageEvents.jsx";
 
 function Home() {
   return (
@@ -56,6 +57,14 @@ function App() {
           element={
             <ProtectedRoute tokenKey="organizerToken" redirectTo="/sign-in">
               <DashboardPlaceholder title="Organizer Dashboard" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/manage-events"
+          element={
+            <ProtectedRoute tokenKey="organizerToken" redirectTo="/sign-in">
+              <ManageEvents />
             </ProtectedRoute>
           }
         />
