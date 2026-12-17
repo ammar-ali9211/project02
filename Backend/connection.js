@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import User from "./models/User.js";
 import authRoutes from "./routes/authRoutes.js";
+import festivalRoutes from "./routes/festivalRoutes.js";
 
 dotenv.config();
 
@@ -14,6 +15,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/auth", authRoutes);
+app.use("/festival", festivalRoutes);
 
 app.get("/", (req, res) => {
   res.json({ message: "University Technology Festival API is running" });

@@ -4,6 +4,7 @@ import ProtectedRoute from "./RoutesProtection/ProtectedRoute.jsx";
 import SignIn from "./Pages/SignIn.jsx";
 import Register from "./Pages/Register.jsx";
 import DashboardPlaceholder from "./Pages/DashboardPlaceholder.jsx";
+import AdminDashboard from "./Pages/AdminDashboard.jsx";
 
 function Home() {
   return (
@@ -70,7 +71,7 @@ function App() {
           path="/admin-dashboard"
           element={
             <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
-              <DashboardPlaceholder title="Admin Dashboard" />
+              <AdminDashboard />
             </ProtectedRoute>
           }
         />
