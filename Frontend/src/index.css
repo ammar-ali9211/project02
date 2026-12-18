@@ -265,3 +265,53 @@ a:hover {
   font-size: 1rem;
   line-height: 1;
 }
+
+/* Images */
+.hero-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--festival-shadow);
+}
+
+.event-card-img {
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: var(--festival-radius);
+  border-top-right-radius: var(--festival-radius);
+}
+
+.event-details-img {
+  height: 320px;
+  object-fit: cover;
+  border-top-left-radius: var(--festival-radius);
+  border-top-right-radius: var(--festival-radius);
+}
+
+/* Footer */
+.festival-footer {
+  margin-top: 4rem;
+  padding: 2.8rem 0 1.6rem;
+  background: linear-gradient(90deg, #1e1b4b, #312e81 55%, #155e75);
+  color: #e0e7ff;
+}
+
+.festival-footer h2, .festival-footer h3 {
+  color: #fff;
+}
+
+.festival-footer a {
+  color: #c7d2fe;
+  font-weight: 600;
+  line-height: 2;
+}
+
+.festival-footer a:hover {
+  color: #67e8f9;
+}
+
+.festival-footer hr {
+  border-color: rgba(255, 255, 255, 0.25);
+  margin: 1.8rem 0 1.2rem;
+}

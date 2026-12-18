@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { competitionImage, heroImage, workshopImage } from "../images.js";
 import { Link, useParams } from "react-router-dom";
 import { getEventDetailsAxiosFunction } from "../Services/EventApi.js";
 import { formatFestivalTime } from "../Services/FestivalApi.js";
@@ -22,6 +23,7 @@ function EventDetails() {
       {error && <div className="alert alert-danger">{error}</div>}
       {event && (
         <div className="card">
+          <img src={event.format === "Workshop" ? workshopImage : competitionImage} alt={event.format} className="card-img-top event-details-img" />
           <div className="card-body">
             <h2 className="h4">{event.code} — {event.title}</h2>
             <p>{event.description}</p>

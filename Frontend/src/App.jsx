@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Link, Route, Routes } from "react-router-dom";
 import Navbar from "./Components/Navbar.jsx";
 import ProtectedRoute from "./RoutesProtection/ProtectedRoute.jsx";
 import SignIn from "./Pages/SignIn.jsx";
@@ -81,6 +81,37 @@ function App() {
           }
         />
       </Routes>
+      <footer className="festival-footer">
+        <div className="container">
+          <div className="row g-4">
+            <div className="col-12 col-md-5">
+              <h2 className="h5">University Technology Festival</h2>
+              <p className="mb-0">
+                Three days of workshops, competitions and innovation.
+                Profile ID: P37
+              </p>
+            </div>
+            <div className="col-6 col-md-3">
+              <h3 className="h6">Explore</h3>
+              <ul className="list-unstyled mb-0">
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/events">Events</Link></li>
+              </ul>
+            </div>
+            <div className="col-6 col-md-4">
+              <h3 className="h6">Account</h3>
+              <ul className="list-unstyled mb-0">
+                <li><Link to="/register">Register</Link></li>
+                <li><Link to="/sign-in">Sign In</Link></li>
+              </ul>
+            </div>
+          </div>
+          <hr />
+          <p className="text-center mb-0">
+            © 2027 University Technology Festival. All rights reserved.
+          </p>
+        </div>
+      </footer>
     </>
   );
 }
