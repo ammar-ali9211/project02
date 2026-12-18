@@ -43,7 +43,7 @@ up to a minute.
 
 | Role | Username (Email) | Password |
 | --- | --- | --- |
-| Administrator | ADMIN_EMAIL_YAHAN_LIKHO | ADMIN_PASSWORD_YAHAN_LIKHO |
+| Administrator | admin@test.com | admin123 |
 | Organizer 1 | organizer1@project02.test | Organizer1@123 |
 | Organizer 2 | organizer2@project02.test | Organizer2@123 |
 
