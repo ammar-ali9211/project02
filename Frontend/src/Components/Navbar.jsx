@@ -1,9 +1,19 @@
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { clearSession, getSessionUser, roleHomePath } from "../Services/AuthApi.js";
 
 function Navbar() {
   const navigate = useNavigate();
   const user = getSessionUser();
+
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("theme") || "light"
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-bs-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   const handleSignOut = () => {
     clearSession();
@@ -38,6 +48,15 @@ function Navbar() {
               <Link className="nav-link" to="/events">
                 Events
               </Link>
+            </li>
+            <li className="nav-item">
+              <button
+                type="button"
+                className="btn btn-outline-light btn-sm theme-toggle"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              >
+                {theme === "dark" ? "Light Mode" : "Dark Mode"}
+              </button>
             </li>
             {user ? (
               <>
