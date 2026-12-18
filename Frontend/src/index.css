@@ -255,6 +255,13 @@ a:hover {
 
 /* Dark mode toggle */
 .theme-toggle {
-  border-radius: 999px;
-  font-weight: 700;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
 }

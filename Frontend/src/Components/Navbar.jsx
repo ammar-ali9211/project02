@@ -49,15 +49,6 @@ function Navbar() {
                 Events
               </Link>
             </li>
-            <li className="nav-item">
-              <button
-                type="button"
-                className="btn btn-outline-light btn-sm theme-toggle"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              >
-                {theme === "dark" ? "Light Mode" : "Dark Mode"}
-              </button>
-            </li>
             {user ? (
               <>
                 <li className="nav-item">
@@ -109,6 +100,17 @@ function Navbar() {
                 </li>
               </>
             )}
+            <li className="nav-item ms-lg-3">
+              <button
+                type="button"
+                className="btn btn-outline-light btn-sm theme-toggle"
+                aria-label={theme === "dark" ? "Light Mode" : "Dark Mode"}
+                title={theme === "dark" ? "Light Mode" : "Dark Mode"}
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              >
+                <i className={theme === "dark" ? "bi bi-sun-fill" : "bi bi-moon-stars-fill"}></i>
+              </button>
+            </li>
           </ul>
         </div>
       </div>
