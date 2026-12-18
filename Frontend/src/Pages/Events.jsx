@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { competitionImage, heroImage, workshopImage } from "../images.js";
+import { eventImageFor } from "../images.js";
 import { Link } from "react-router-dom";
 import { getPublicEventsAxiosFunction } from "../Services/EventApi.js";
 import { formatFestivalTime } from "../Services/FestivalApi.js";
@@ -92,7 +92,7 @@ function Events() {
           {events.map((event) => (
             <div className="col-12 col-md-6 col-lg-4" key={event.id}>
               <div className="card h-100">
-                <img src={event.format === "Workshop" ? workshopImage : competitionImage} alt={event.format} className="card-img-top event-card-img" />
+                <img src={eventImageFor(event)} alt={event.format} className="card-img-top event-card-img" />
                 <div className="card-body">
                   <h2 className="h5">
                     <Link to={`/events/${event.code}`}>

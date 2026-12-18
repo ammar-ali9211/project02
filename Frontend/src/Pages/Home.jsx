@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { competitionImage, heroImage, workshopImage } from "../images.js";
+import { eventImageFor } from "../images.js";
 import { Link } from "react-router-dom";
 import { getHomeAxiosFunction } from "../Services/EventApi.js";
 import { formatFestivalDate, formatFestivalTime } from "../Services/FestivalApi.js";
@@ -16,7 +16,6 @@ function Home() {
 
   return (
     <div className="container py-5">
-      <img src={heroImage} alt="University Technology Festival" className="hero-img mb-4" />
       <div className="text-center mb-5">
         <h1>{data?.festival.title || "University Technology Festival"}</h1>
         <p className="text-muted mb-1">Profile ID: {data?.festival.profileId || "P37"}</p>
@@ -56,7 +55,7 @@ function Home() {
           {data.nextDeadlines.map((event) => (
             <div className="col-12 col-md-4" key={event.id}>
               <div className="card h-100">
-                <img src={event.format === "Workshop" ? workshopImage : competitionImage} alt={event.format} className="card-img-top event-card-img" />
+                <img src={eventImageFor(event)} alt={event.format} className="card-img-top event-card-img" />
                 <div className="card-body">
                   <h3 className="h5">
                     <Link to={`/events/${event.code}`}>
