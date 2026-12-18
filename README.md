@@ -33,5 +33,19 @@ npm run dev
 
 ## Hosting
 
-- Frontend: Vercel
-- Backend: Render
+- Frontend (Vercel): https://project02-frontend-kappa.vercel.app
+- Backend (Render): https://project02-backend-g0k9.onrender.com
+
+Note: The backend is on Render's free tier, so the first load may take
+up to a minute.
+
+## Test Accounts
+
+| Role | Username (Email) | Password |
+| --- | --- | --- |
+| Administrator | ADMIN_EMAIL_YAHAN_LIKHO | ADMIN_PASSWORD_YAHAN_LIKHO |
+| Organizer 1 | organizer1@project02.test | Organizer1@123 |
+| Organizer 2 | organizer2@project02.test | Organizer2@123 |
+
+Festival: 15-17 January 2027. Festival clock: 8 January 2027.
+7 published events (Open 3, Upcoming 2, Closed 2).
