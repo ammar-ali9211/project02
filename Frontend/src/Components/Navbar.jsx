@@ -57,11 +57,23 @@ function Navbar() {
                   </Link>
                 </li>
                 {user.role === "participant" && (
-                  <li className="nav-item">
-                    <Link className="nav-link" to="/my-profile">
-                      My Profile
-                    </Link>
-                  </li>
+                  <>
+                    <li className="nav-item">
+                      <Link className="nav-link" to="/my-entries">My Entries</Link>
+                    </li>
+                    <li className="nav-item">
+                      <Link className="nav-link" to="/my-teams">My Teams</Link>
+                    </li>
+                    <li className="nav-item">
+                      <Link className="nav-link" to="/invitations">Invitations</Link>
+                    </li>
+                    <li className="nav-item">
+                      <Link className="nav-link" to="/notices">Notices</Link>
+                    </li>
+                    <li className="nav-item">
+                      <Link className="nav-link" to="/my-profile">My Profile</Link>
+                    </li>
+                  </>
                 )}
                 {user.role === "admin" && (
                   <li className="nav-item">

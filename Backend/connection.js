@@ -8,6 +8,7 @@ import authRoutes from "./routes/authRoutes.js";
 import festivalRoutes from "./routes/festivalRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import registrationRoutes from "./routes/registrationRoutes.js";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use("/auth", authRoutes);
 app.use("/festival", festivalRoutes);
 app.use("/events", eventRoutes);
 app.use("/users", userRoutes);
+app.use("/registration", registrationRoutes);
 
 app.get("/", (req, res) => {
   res.json({ message: "University Technology Festival API is running" });

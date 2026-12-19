@@ -13,6 +13,11 @@ import MyProfile from "./Pages/MyProfile.jsx";
 import OrganizerDashboard from "./Pages/OrganizerDashboard.jsx";
 import JudgeProfile from "./Pages/JudgeProfile.jsx";
 import Users from "./Pages/Users.jsx";
+import MyTeams from "./Pages/MyTeams.jsx";
+import Invitations from "./Pages/Invitations.jsx";
+import MyEntries from "./Pages/MyEntries.jsx";
+import Notices from "./Pages/Notices.jsx";
+import OrganizerClaims from "./Pages/OrganizerClaims.jsx";
 
 function App() {
   return (
@@ -37,6 +42,46 @@ function App() {
           element={
             <ProtectedRoute tokenKey="participantToken" redirectTo="/sign-in">
               <MyProfile />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-teams"
+          element={
+            <ProtectedRoute tokenKey="participantToken" redirectTo="/sign-in">
+              <MyTeams />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/invitations"
+          element={
+            <ProtectedRoute tokenKey="participantToken" redirectTo="/sign-in">
+              <Invitations />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-entries"
+          element={
+            <ProtectedRoute tokenKey="participantToken" redirectTo="/sign-in">
+              <MyEntries />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/notices"
+          element={
+            <ProtectedRoute tokenKey="participantToken" redirectTo="/sign-in">
+              <Notices />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/event-claims/:code"
+          element={
+            <ProtectedRoute tokenKey="organizerToken" redirectTo="/sign-in">
+              <OrganizerClaims />
             </ProtectedRoute>
           }
         />

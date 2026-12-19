@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { eventImageFor } from "../images.js";
 import {
   createEventAxiosFunction,
@@ -230,6 +231,9 @@ function ManageEvents() {
                     <button type="button" className="btn btn-outline-primary" onClick={() => startEdit(event)}>
                       Edit
                     </button>
+                    <Link className="btn btn-outline-secondary" to={`/event-claims/${event.code}`}>
+                      View Claims
+                    </Link>
                     {event.status === "draft" ? (
                       <button type="button" className="btn btn-primary" onClick={() => handlePublish(event)}>
                         Publish

@@ -34,9 +34,11 @@ function ParticipantDashboard() {
         </p>
       )}
       <p>
-        <Link className="btn btn-outline-primary" to="/my-profile">
-          My Profile
-        </Link>
+        <Link className="btn btn-outline-primary me-2" to="/my-entries">My Entries</Link>
+        <Link className="btn btn-outline-primary me-2" to="/my-teams">My Teams</Link>
+        <Link className="btn btn-outline-primary me-2" to="/invitations">Invitations</Link>
+        <Link className="btn btn-outline-primary me-2" to="/notices">Notices</Link>
+        <Link className="btn btn-outline-primary" to="/my-profile">My Profile</Link>
       </p>
 
       <h2 className="h4">Open Events</h2>

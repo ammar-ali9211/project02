@@ -3,6 +3,7 @@ import {
   getOrCreateFestival,
 } from "./getFestivalController.js";
 import { parsePakistanDateTime } from "../utils/time.js";
+import { expireClosedEvents } from "../utils/registration.js";
 
 const advanceClockController = async (req, res) => {
   try {
@@ -20,6 +21,7 @@ const advanceClockController = async (req, res) => {
 
     festival.clock = parsedClock;
     await festival.save();
+    await expireClosedEvents(festival);
 
     res.json({ message: "Clock advanced", festival: festivalResponse(festival) });
   } catch (error) {
