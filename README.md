@@ -1,6 +1,6 @@
 # University Technology Festival (P37)
 
-CSC336 Web Technologies terminal exam, Task 1 of 5. A MERN application for a
+CSC336 Web Technologies terminal exam, Task 1 and Task 2 of 5. A MERN application for a
 three-day university technology festival: visitors discover events, participants
 manage their accounts, and organizers publish events under the assigned festival
 policy (at most two overlapping published competition registration windows per
@@ -50,3 +50,15 @@ up to a minute.
 
 Festival: 15-17 January 2027. Festival clock: 8 January 2027.
 7 published events (Open 3, Upcoming 2, Closed 2).
+
+## Task 2: Participant Registration
+
+- Workshops are entered individually, competitions as teams of 2 to 4
+  members led by a captain who invites participants by email.
+- Each participant may hold up to 3 confirmed entries across the festival.
+- Waiting list priority is division A, then B, then C; eligible waiting
+  entries are promoted when a place becomes available.
+- Withdrawal by the entrant, the recorded captain, or the event owner
+  (with a reason) settles waiting claims across open events.
+- Notices and entry history are kept for every participant, and organizers
+  can inspect claims, rosters and blocking members for their own events.
