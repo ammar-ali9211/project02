@@ -51,7 +51,7 @@ up to a minute.
 Festival: 15-17 January 2027. Festival clock: 8 January 2027.
 7 published events (Open 3, Upcoming 2, Closed 2).
 
-## Task 2: Participant Registration
+## Task 2 complete: Participant Registration
 
 - Workshops are entered individually, competitions as teams of 2 to 4
   members led by a captain who invites participants by email.
