@@ -234,6 +234,9 @@ function ManageEvents() {
                     <Link className="btn btn-outline-secondary" to={`/event-claims/${event.code}`}>
                       View Claims
                     </Link>
+                    <Link className="btn btn-outline-success" to={`/schedule/${event.code}`}>
+                      Schedule
+                    </Link>
                     {event.status === "draft" ? (
                       <button type="button" className="btn btn-primary" onClick={() => handlePublish(event)}>
                         Publish
