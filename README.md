@@ -47,6 +47,9 @@ up to a minute.
 | Organizer 1 | organizer1@project02.test | Organizer1@123 |
 | Organizer 2 | organizer2@project02.test | Organizer2@123 |
 | Participant | participant@project02.test | Participant@123 |
+| Judge 1 | judge1@project02.test | Judge@123 |
+| Judge 2 | judge2@project02.test | Judge@123 |
+| Judge 3 | judge3@project02.test | Judge@123 |
 
 Festival: 15-17 January 2027. Festival clock: 8 January 2027.
 7 published events (Open 3, Upcoming 2, Closed 2).
