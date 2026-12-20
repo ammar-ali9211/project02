@@ -6,6 +6,7 @@ import {
   finalizeAttendanceAxiosFunction, getAttendanceAxiosFunction,
   getJudgesAxiosFunction, openAttendanceAxiosFunction,
 } from "../Services/JudgingApi.js";
+import { publishResultsAxiosFunction } from "../Services/ResultsApi.js";
 
 function EventAttendance() {
   const { code } = useParams();
@@ -90,6 +91,11 @@ function EventAttendance() {
         </button>
       )}
       {data && data.attendanceFinal && <p><strong>Attendance is final.</strong></p>}
+      {data && data.format === "Competition" && data.attendanceFinal && (
+        <button className="btn btn-success" onClick={() => act(() => publishResultsAxiosFunction(code))}>
+          Publish Results
+        </button>
+      )}
     </div>
   );
 }

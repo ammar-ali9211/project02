@@ -22,6 +22,8 @@ import Venues from "./Pages/Venues.jsx";
 import ScheduleEvent from "./Pages/ScheduleEvent.jsx";
 import AdminPayments from "./Pages/AdminPayments.jsx";
 import JudgeDashboard from "./Pages/JudgeDashboard.jsx";
+import AdminReports from "./Pages/AdminReports.jsx";
+import Results from "./Pages/Results.jsx";
 import EventAttendance from "./Pages/EventAttendance.jsx";
 import MyPayments from "./Pages/MyPayments.jsx";
 import Program from "./Pages/Program.jsx";
@@ -138,6 +140,15 @@ function App() {
           element={
             <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
               <AdminPayments />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/results" element={<Results />} />
+        <Route
+          path="/admin-reports"
+          element={
+            <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
+              <AdminReports />
             </ProtectedRoute>
           }
         />

@@ -54,6 +54,11 @@ function Navbar() {
                 Program
               </Link>
             </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/results">
+                Results
+              </Link>
+            </li>
             {user ? (
               <>
                 <li className="nav-item">
@@ -108,6 +113,13 @@ function Navbar() {
                   <li className="nav-item">
                     <Link className="nav-link" to="/admin-payments">
                       Payments
+                    </Link>
+                  </li>
+                )}
+                {user.role === "admin" && (
+                  <li className="nav-item">
+                    <Link className="nav-link" to="/admin-reports">
+                      Reports
                     </Link>
                   </li>
                 )}
