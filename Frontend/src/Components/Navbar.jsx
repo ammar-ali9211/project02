@@ -21,8 +21,8 @@ function Navbar() {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div className="container">
+    <nav className="navbar navbar-expand-xl navbar-dark bg-dark">
+      <div className="container-fluid px-3 px-lg-4">
         <Link className="navbar-brand" to="/">
           University Technology Festival
         </Link>
@@ -38,7 +38,7 @@ function Navbar() {
           <span className="navbar-toggler-icon"></span>
         </button>
         <div className="collapse navbar-collapse" id="mainNavbar">
-          <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <ul className="navbar-nav ms-auto align-items-xl-center gap-xl-1">
             <li className="nav-item">
               <Link className="nav-link" to="/">
                 Home
@@ -134,7 +134,7 @@ function Navbar() {
                   <span className="nav-link disabled">{user.name}</span>
                 </li>
                 <li className="nav-item">
-                  <button className="btn btn-outline-light btn-sm" onClick={handleSignOut}>
+                  <button className="btn btn-light btn-sm text-nowrap fw-bold" onClick={handleSignOut}>
                     Sign Out
                   </button>
                 </li>
@@ -153,7 +153,7 @@ function Navbar() {
                 </li>
               </>
             )}
-            <li className="nav-item ms-lg-3">
+            <li className="nav-item ms-xl-2">
               <button
                 type="button"
                 className="btn btn-outline-light btn-sm theme-toggle"
