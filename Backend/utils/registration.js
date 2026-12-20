@@ -2,6 +2,7 @@ import Entry from "../models/Entry.js";
 import Event from "../models/Event.js";
 import Invitation from "../models/Invitation.js";
 import Notice from "../models/Notice.js";
+import Session from "../models/Session.js";
 import { getEventState } from "./eventRules.js";
 
 // One lock for all registration changes, so simultaneous requests
@@ -40,7 +41,25 @@ export const blockingMembers = async (entry) => {
   return blocked;
 };
 
-export const isEligible = async (entry) => (await blockingMembers(entry)).length === 0;
+export const sessionsOverlap = (a, b) =>
+  a.day === b.day && a.startMinutes < b.endMinutes && b.startMinutes < a.endMinutes;
+
+// A schedule conflict involving even one member prevents confirmation.
+export const hasScheduleConflict = async (entry) => {
+  const session = await Session.findOne({ event: entry.event });
+  if (!session) return false;
+  const memberIds = entry.members.map((m) => String(m.user));
+  const confirmed = await Entry.find({ status: "confirmed", "members.user": { $in: memberIds } });
+  for (const other of confirmed) {
+    if (String(other._id) === String(entry._id)) continue;
+    const otherSession = await Session.findOne({ event: other.event });
+    if (otherSession && sessionsOverlap(session, otherSession)) return true;
+  }
+  return false;
+};
+
+export const isEligible = async (entry) =>
+  (await blockingMembers(entry)).length === 0 && !(await hasScheduleConflict(entry));
 
 const divisionRank = { A: 0, B: 1, C: 2 };
 export const sortWaiting = (entries) =>
@@ -58,7 +77,7 @@ export const settleWaiting = async (festival) => {
   let promoted = true;
   while (promoted) {
     promoted = false;
-    const events = await Event.find({ status: "published" });
+    const events = await Event.find({ status: "published", cancelled: { $ne: true } });
     const openEvents = events
       .filter((event) => getEventState(event, clock) === "Open")
       .sort((a, b) => b.capacity - a.capacity || a.code.localeCompare(b.code));

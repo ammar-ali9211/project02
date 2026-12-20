@@ -19,6 +19,7 @@ import MyEntries from "./Pages/MyEntries.jsx";
 import Notices from "./Pages/Notices.jsx";
 import OrganizerClaims from "./Pages/OrganizerClaims.jsx";
 import Venues from "./Pages/Venues.jsx";
+import ScheduleEvent from "./Pages/ScheduleEvent.jsx";
 
 function App() {
   return (
@@ -115,6 +116,14 @@ function App() {
           element={
             <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
               <Users />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/schedule/:code"
+          element={
+            <ProtectedRoute tokenKey="organizerToken" redirectTo="/sign-in">
+              <ScheduleEvent />
             </ProtectedRoute>
           }
         />

@@ -437,12 +437,14 @@ export const enterEvent = async (req, res) => {
       const occupancy = await Entry.countDocuments({ event: event._id, status: "confirmed" });
       const vacancy = occupancy < event.capacity;
 
-      const draft = { members };
+      const draft = { members, event: event._id };
       if (vacancy && !(await isEligible(draft))) {
         const blocked = await blockingMembers(draft);
         return {
           status: 400,
-          message: `Entry declined because ${blocked.map((m) => m.name).join(", ")} has reached the limit of 3 confirmed entries`,
+          message: blocked.length
+            ? `Entry declined because ${blocked.map((m) => m.name).join(", ")} has reached the limit of 3 confirmed entries`
+            : "Entry declined because a member has a schedule conflict with a confirmed session",
         };
       }
 
