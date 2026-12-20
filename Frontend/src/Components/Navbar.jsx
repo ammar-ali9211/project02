@@ -82,6 +82,13 @@ function Navbar() {
                     </Link>
                   </li>
                 )}
+                {user.role === "admin" && (
+                  <li className="nav-item">
+                    <Link className="nav-link" to="/venues">
+                      Venues
+                    </Link>
+                  </li>
+                )}
                 {user.role === "organizer" && (
                   <li className="nav-item">
                     <Link className="nav-link" to="/manage-events">

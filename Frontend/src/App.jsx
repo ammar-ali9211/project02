@@ -18,6 +18,7 @@ import Invitations from "./Pages/Invitations.jsx";
 import MyEntries from "./Pages/MyEntries.jsx";
 import Notices from "./Pages/Notices.jsx";
 import OrganizerClaims from "./Pages/OrganizerClaims.jsx";
+import Venues from "./Pages/Venues.jsx";
 
 function App() {
   return (
@@ -114,6 +115,14 @@ function App() {
           element={
             <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
               <Users />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/venues"
+          element={
+            <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
+              <Venues />
             </ProtectedRoute>
           }
         />
