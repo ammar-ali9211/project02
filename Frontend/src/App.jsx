@@ -21,6 +21,8 @@ import OrganizerClaims from "./Pages/OrganizerClaims.jsx";
 import Venues from "./Pages/Venues.jsx";
 import ScheduleEvent from "./Pages/ScheduleEvent.jsx";
 import AdminPayments from "./Pages/AdminPayments.jsx";
+import JudgeDashboard from "./Pages/JudgeDashboard.jsx";
+import EventAttendance from "./Pages/EventAttendance.jsx";
 import MyPayments from "./Pages/MyPayments.jsx";
 import Program from "./Pages/Program.jsx";
 
@@ -136,6 +138,22 @@ function App() {
           element={
             <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
               <AdminPayments />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/attendance/:code"
+          element={
+            <ProtectedRoute tokenKey="organizerToken" redirectTo="/sign-in">
+              <EventAttendance />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/judge-dashboard"
+          element={
+            <ProtectedRoute tokenKey="judgeToken" redirectTo="/sign-in">
+              <JudgeDashboard />
             </ProtectedRoute>
           }
         />

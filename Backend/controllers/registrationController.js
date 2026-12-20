@@ -6,7 +6,8 @@ import Team from "../models/Team.js";
 import User from "../models/User.js";
 import { getOrCreateFestival } from "./getFestivalController.js";
 import { getEventState } from "../utils/eventRules.js";
-import { ensureInvoice } from "../utils/invoice.js";
+import { applyWithdrawalRefund, ensureInvoice } from "../utils/invoice.js";
+import { audit } from "../utils/program.js";
 import {
   blockingMembers,
   confirmedCount,
@@ -511,9 +512,16 @@ export const withdrawEntry = async (req, res) => {
         return { status: 403, message: "Only the entrant, the recorded captain or the event owner may withdraw this entry" };
       const reason = (req.body.reason || "").trim();
       if (isOwner && !reason) return { status: 400, message: "The event owner must give a reason" };
+      const wasConfirmed = entry.status === "confirmed";
       entry.status = "withdrawn";
       entry.withdrawReason = reason;
       await entry.save();
+      if (wasConfirmed) {
+        const invoice = await applyWithdrawalRefund(entry, event, isOwner);
+        await audit(event, "withdrawal-refund", req.user.name || req.user.email, festival.clock,
+          { verifiedAmount: invoice.verifiedAmount },
+          { refundEntitlement: invoice.refundEntitlement, byOrganizer: isOwner, entryId: String(entry._id) });
+      }
       await notify(
         entry.members.map((m) => m.user),
         event,

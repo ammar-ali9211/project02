@@ -49,3 +49,17 @@ export const statementResponse = async (invoice, entry, event) => {
     })),
   };
 };
+
+export const applyWithdrawalRefund = async (entry, event, byOrganizer) => {
+  const invoice = await ensureInvoice(entry, event);
+  invoice.refundEntitlement = byOrganizer
+    ? invoice.verifiedAmount
+    : roundHalfUp(invoice.verifiedAmount * 0.7);
+  invoice.voided = true;
+  await invoice.save();
+  await Payment.updateMany(
+    { invoice: invoice._id, status: "pending" },
+    { status: "void" }
+  );
+  return invoice;
+};
