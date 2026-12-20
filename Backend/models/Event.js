@@ -43,6 +43,9 @@ const eventSchema = new mongoose.Schema(
       enum: ["draft", "published"],
       default: "draft",
     },
+    cancelled: { type: Boolean, default: false },
+    cancelledAt: { type: Date, default: null },
+    firstPublishedAt: { type: Date, default: null },
     organizer: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
