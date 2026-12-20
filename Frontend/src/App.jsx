@@ -20,6 +20,9 @@ import Notices from "./Pages/Notices.jsx";
 import OrganizerClaims from "./Pages/OrganizerClaims.jsx";
 import Venues from "./Pages/Venues.jsx";
 import ScheduleEvent from "./Pages/ScheduleEvent.jsx";
+import AdminPayments from "./Pages/AdminPayments.jsx";
+import MyPayments from "./Pages/MyPayments.jsx";
+import Program from "./Pages/Program.jsx";
 
 function App() {
   return (
@@ -116,6 +119,23 @@ function App() {
           element={
             <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
               <Users />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/program" element={<Program />} />
+        <Route
+          path="/my-payments"
+          element={
+            <ProtectedRoute tokenKey="participantToken" redirectTo="/sign-in">
+              <MyPayments />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin-payments"
+          element={
+            <ProtectedRoute tokenKey="adminToken" redirectTo="/sign-in">
+              <AdminPayments />
             </ProtectedRoute>
           }
         />

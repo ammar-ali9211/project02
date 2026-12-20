@@ -49,6 +49,11 @@ function Navbar() {
                 Events
               </Link>
             </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/program">
+                Program
+              </Link>
+            </li>
             {user ? (
               <>
                 <li className="nav-item">
@@ -71,6 +76,9 @@ function Navbar() {
                       <Link className="nav-link" to="/notices">Notices</Link>
                     </li>
                     <li className="nav-item">
+                      <Link className="nav-link" to="/my-payments">My Payments</Link>
+                    </li>
+                    <li className="nav-item">
                       <Link className="nav-link" to="/my-profile">My Profile</Link>
                     </li>
                   </>
@@ -86,6 +94,13 @@ function Navbar() {
                   <li className="nav-item">
                     <Link className="nav-link" to="/venues">
                       Venues
+                    </Link>
+                  </li>
+                )}
+                {user.role === "admin" && (
+                  <li className="nav-item">
+                    <Link className="nav-link" to="/admin-payments">
+                      Payments
                     </Link>
                   </li>
                 )}

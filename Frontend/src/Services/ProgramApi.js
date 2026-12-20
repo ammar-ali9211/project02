@@ -9,3 +9,11 @@ export const assignSessionAxiosFunction = async (data) => {
   const response = await axios.post(`${API_URL}/program/assign`, data, config("organizerToken"));
   return response.data;
 };
+export const getProgramAxiosFunction = async (params = {}) => {
+  const response = await axios.get(`${API_URL}/program`, { params });
+  return response.data;
+};
+export const getMySessionsAxiosFunction = async () => {
+  const response = await axios.get(`${API_URL}/program/my`, config("participantToken"));
+  return response.data;
+};

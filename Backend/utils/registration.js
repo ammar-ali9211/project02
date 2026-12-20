@@ -3,6 +3,7 @@ import Event from "../models/Event.js";
 import Invitation from "../models/Invitation.js";
 import Notice from "../models/Notice.js";
 import Session from "../models/Session.js";
+import { ensureInvoice } from "./invoice.js";
 import { getEventState } from "./eventRules.js";
 
 // One lock for all registration changes, so simultaneous requests
@@ -92,6 +93,7 @@ export const settleWaiting = async (festival) => {
           entry.status = "confirmed";
           entry.confirmedAt = clock;
           await entry.save();
+          await ensureInvoice(entry, event);
           await notify(
             entry.members.map((m) => m.user),
             event,

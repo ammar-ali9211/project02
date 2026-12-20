@@ -6,6 +6,7 @@ import Team from "../models/Team.js";
 import User from "../models/User.js";
 import { getOrCreateFestival } from "./getFestivalController.js";
 import { getEventState } from "../utils/eventRules.js";
+import { ensureInvoice } from "../utils/invoice.js";
 import {
   blockingMembers,
   confirmedCount,
@@ -461,6 +462,7 @@ export const enterEvent = async (req, res) => {
         submittedSeq: seq,
         confirmedAt: vacancy ? festival.clock : null,
       });
+      if (vacancy) await ensureInvoice(entry, event);
 
       if (team) {
         const invitations = await Invitation.find({ team: team._id, status: "pending" });

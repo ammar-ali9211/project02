@@ -151,3 +151,68 @@ export const assignSession = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 };
+
+// GET /program?day=&venue=  (public)
+export const getProgram = async (req, res) => {
+  try {
+    const festival = await Festival.findOne();
+    const events = await Event.find({ status: "published" }).sort({ code: 1 });
+    const items = [];
+    for (const event of events) {
+      const session = await Session.findOne({ event: event._id });
+      const sessionData = await sessionResponse(session);
+      if (req.query.day && (!sessionData || sessionData.day !== Number(req.query.day))) continue;
+      if (req.query.venue && (!sessionData || sessionData.venueCode !== req.query.venue.toUpperCase())) continue;
+      const occupancy = await Entry.countDocuments({ event: event._id, status: "confirmed" });
+      items.push({
+        code: event.code, title: event.title, format: event.format,
+        fee: event.fee, capacity: event.capacity,
+        remainingPlaces: Math.max(0, event.capacity - occupancy),
+        scheduled: Boolean(sessionData),
+        cancelled: Boolean(event.cancelled),
+        session: sessionData,
+      });
+    }
+    items.sort((a, b) => {
+      if (a.scheduled !== b.scheduled) return a.scheduled ? -1 : 1;
+      if (!a.scheduled) return a.code.localeCompare(b.code);
+      return a.session.day - b.session.day ||
+        a.session.start.localeCompare(b.session.start) ||
+        a.code.localeCompare(b.code);
+    });
+    res.json({ program: items, festivalTime: festival ? festival.clock : null });
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+// GET /program/my  (participant)
+export const getMySessions = async (req, res) => {
+  try {
+    const entries = await Entry.find({
+      "members.user": req.user.id,
+      status: { $in: ["confirmed", "waiting"] },
+    });
+    const confirmedSessions = [];
+    const unscheduled = [];
+    const waiting = [];
+    for (const entry of entries) {
+      const event = await Event.findById(entry.event);
+      if (!event) continue;
+      const session = await Session.findOne({ event: event._id });
+      const item = {
+        entryId: entry._id, code: event.code, title: event.title,
+        format: event.format, status: entry.status, teamName: entry.teamName || "",
+        session: await sessionResponse(session),
+      };
+      if (entry.status === "waiting") waiting.push(item);
+      else if (item.session) confirmedSessions.push(item);
+      else unscheduled.push(item);
+    }
+    confirmedSessions.sort((a, b) =>
+      a.session.day - b.session.day || a.session.start.localeCompare(b.session.start));
+    res.json({ confirmedSessions, unscheduled, waiting });
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
